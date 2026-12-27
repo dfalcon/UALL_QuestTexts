@@ -1,0 +1,8 @@
+package-as: UALL_QuestTexts
+
+required-dependencies:
+  - uall-ukrainian-localization
+
+ignore:
+  - README.md
+  - source

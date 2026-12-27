@@ -1,0 +1,8 @@
+UALL: Extra Quest Texts
+
+Copyright (c) 2026 UALL: Extra Quest Texts contributors. All rights reserved.
+
+The Ukrainian texts are an unofficial, AI-made fan translation of texts from World of Warcraft.
+World of Warcraft and its original texts belong to Blizzard Entertainment, Inc.
+This addon is not affiliated with or endorsed by Blizzard Entertainment or the authors of UALL.
+Some lines are shown from the user's own installed copy of UALL. Those translations belong to the authors of UALL and are not included here.
