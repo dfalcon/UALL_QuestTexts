@@ -14,7 +14,7 @@
 
 ### Current state
 
-NPC speech is mostly covered from the later Legion patches to Midnight. The rest of Legion and older expansions are still being translated and will come in updates, so you will still meet English lines there.
+Missing quest texts are covered for Legion, Dragonflight, The War Within and Midnight. NPC speech is mostly covered from the last Mists of Pandaria patches to Midnight. Older content is still being translated and will come in updates, so you will still meet English lines there.
 
 UALL is required. This addon does not replace it and does not change its files. It is not affiliated with the authors of UALL or with Blizzard Entertainment.
 
@@ -32,7 +32,7 @@ UALL is required. This addon does not replace it and does not change its files. 
 - Деякі переклади UALL не показуються, бо пунктуація в грі трохи відрізняється. Доповнення бере ці рядки з установленого у вас UALL і показує їх. Це робота авторів UALL, і в саме доповнення їхні тексти не скопійовано.
 - Якщо перекладу немає ніде, лишається англійський оригінал.
 
-**Поточний стан.** Репліки NPC здебільшого перекладено від пізніх патчів Legion до Midnight. Решта Legion і старіші доповнення ще в роботі й з'являться в оновленнях, тож там траплятиметься англійська.
+**Поточний стан.** Відсутні тексти квестів перекладено для Legion, Dragonflight, The War Within і Midnight. Репліки NPC здебільшого перекладено від останніх патчів Mists of Pandaria до Midnight. Старіший вміст ще в роботі й з'явиться в оновленнях, тож там траплятиметься англійська.
 
 Потрібен встановлений UALL: доповнення його не замінює і не змінює його файлів. Воно не пов'язане з авторами UALL чи Blizzard Entertainment.
 
@@ -40,4 +40,4 @@ UALL is required. This addon does not replace it and does not change its files. 
 
 ## Repository
 
-The addon is in the repository root. `source/` holds the Ukrainian translations the Lua tables are built from: `id|text`, where the id is the quest, broadcast text or conversation option id.
+The addon is in the repository root. `source/` holds the Ukrainian translations the Lua tables are built from: `id|text`, where the id is the quest or broadcast text id. Player replies are only in `Gossip.lua`.

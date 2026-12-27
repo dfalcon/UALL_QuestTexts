@@ -89,3 +89,97 @@ end
 Fill(uall.gossip, spoken);
 ns.speech = nil;
 ns.gossip = nil;
+
+-- Adventure map quest window (Dragonscale scouting maps, the blue dragons' search and so on).
+-- The game fills it with its own code, so UALL's quest hooks never see it.
+local MAP_ADDON = "Blizzard_AdventureMap";
+local LABELS = {
+    ObjectivesHeader = "Цілі квесту",
+    RewardsHeader = "Нагороди",
+};
+
+local function FillPlayer(text)
+    if uall.ApplyPlayerClass then text = uall.ApplyPlayerClass(text) end;
+    if uall.ApplyPlayerGender then text = uall.ApplyPlayerGender(text) end;
+    if uall.ApplyNames then text = uall.ApplyNames(text) end;
+    local name = UnitName("player") or "";
+    text = text:gsub("{[Nn][Aa][Mm][Ee]}", function() return name end);
+    if not text:find("{", 1, true) then
+        return text;
+    end
+end
+
+local function SetTranslation(fontString, setting, text)
+    if not (fontString and text and text ~= "" and uall.IsEnabled(setting)) then return end;
+    text = FillPlayer(text);
+    local current = uall.SafeText(fontString:GetText());
+    if not (text and current) or current == "" or current == text then return end;
+    -- UALL keeps the pair and swaps it while the "show original" key is held.
+    uall.replacements[fontString] = { en = current, ua = text };
+    uall.ApplyCyrFont(fontString);
+    fontString:SetText(text);
+end
+
+-- Caption under the portrait beside the quest window. DialogueUI_UALLFix reads the same table.
+uall.portraitTexts = ns.portraits;
+if QuestFrame_ShowQuestPortrait and QuestNPCModelText and uall.replacements and uall.ShowOriginal and uall.IsEnabled
+    and uall.SafeText and uall.ApplyCyrFont then
+    hooksecurefunc("QuestFrame_ShowQuestPortrait", function()
+        local english = uall.SafeText(QuestNPCModelText:GetText());
+        local text = english and ns.portraits and ns.portraits[strtrim((english:gsub("\r", "")))];
+        uall.replacements[QuestNPCModelText] = nil;
+        if text and not uall.ShowOriginal() then
+            SetTranslation(QuestNPCModelText, "quests.text", text);
+        end
+    end);
+end
+
+local function TranslateMapDialog(dialog)
+    if not (dialog.questID and dialog.Details:IsShown()) or uall.ShowOriginal() then return end;
+    local child = dialog.Details.Child;
+    local quest = uall.quests and uall.quests[dialog.questID];
+    if quest then
+        SetTranslation(child.TitleHeader, "quests.title", quest.title);
+        SetTranslation(child.DescriptionText, "quests.text", quest.description);
+        SetTranslation(child.ObjectivesText, "quests.objectives", quest.objectives);
+    end
+    SetTranslation(child.ObjectivesHeader, "quests.ui", LABELS.ObjectivesHeader);
+    SetTranslation(dialog.RewardsHeader, "quests.ui", LABELS.RewardsHeader);
+
+    -- The scroll area was measured with the English text.
+    local height = 45;
+    for _, element in ipairs(child.Elements) do
+        height = height + element:GetHeight();
+    end
+    child:SetHeight(height);
+end
+
+local function HookMapDialog()
+    local dialog = AdventureMapQuestChoiceDialog;
+    if not (dialog and dialog.RefreshDetails and uall.replacements and uall.ShowOriginal and uall.IsEnabled
+        and uall.SafeText and uall.ApplyCyrFont) then return end;
+    hooksecurefunc(dialog, "RefreshDetails", TranslateMapDialog);
+    -- The window may have been opened with the key already held.
+    dialog:HookScript("OnShow", function(self) self:RegisterEvent("MODIFIER_STATE_CHANGED") end);
+    dialog:HookScript("OnHide", function(self) self:UnregisterEvent("MODIFIER_STATE_CHANGED") end);
+    dialog:HookScript("OnEvent", function(self, event)
+        if event == "MODIFIER_STATE_CHANGED" then
+            C_Timer.After(0, function()
+                if self:IsShown() then TranslateMapDialog(self) end;
+            end);
+        end
+    end);
+end
+
+if C_AddOns.IsAddOnLoaded(MAP_ADDON) then
+    HookMapDialog();
+else
+    local loader = CreateFrame("Frame");
+    loader:RegisterEvent("ADDON_LOADED");
+    loader:SetScript("OnEvent", function(self, _, name)
+        if name == MAP_ADDON then
+            self:UnregisterEvent("ADDON_LOADED");
+            HookMapDialog();
+        end
+    end);
+end

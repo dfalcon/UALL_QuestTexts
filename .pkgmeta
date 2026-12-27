@@ -3,6 +3,10 @@ package-as: UALL_QuestTexts
 required-dependencies:
   - uall-ukrainian-localization
 
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
 ignore:
   - README.md
   - source
