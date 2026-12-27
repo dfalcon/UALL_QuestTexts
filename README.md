@@ -2,7 +2,7 @@
 
 **UALL: Extra Quest Texts** is an unofficial add-on for UALL. It adds Ukrainian quest texts and NPC speech that UALL does not have yet.
 
-**The added translations are made by AI (Claude).** They follow UALL's terminology, but mistakes are possible.
+**The added translations are made by AI.** They follow UALL's terminology, but mistakes are possible.
 
 ### What it does
 
@@ -24,7 +24,7 @@ UALL is required. This addon does not replace it and does not change its files. 
 
 **UALL: Extra Quest Texts** — неофіційне доповнення до UALL. Воно додає українські тексти квестів і репліки NPC, яких в UALL ще немає.
 
-**Додані переклади зроблено ШІ (Claude).** Вони спираються на термінологію UALL, але помилки можливі.
+**Додані переклади зроблено ШІ.** Вони спираються на термінологію UALL, але помилки можливі.
 
 - Додає відсутні цілі квестів, тексти прогресу й здачі, репліки та розмови NPC.
 - Переклад самого UALL завжди має перевагу. Коли UALL додасть свій текст, після перезапуску гри показуватиметься він.
