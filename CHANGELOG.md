@@ -1,3 +1,21 @@
+# 0.4.0
+
+- Gossip greetings now fall back to translated NPC speech (`WoWUkraineNS.broadcast`) when missing from the gossip table.
+- Fixed ALL-CAPS NPC speech & gossip lines (including `47663` and ~1,000+ others) that were previously skipped.
+- Shortened optional objective suffix to `(необов.)` to reduce line wrapping in the objective tracker.
+- NPC speech & gossip grew to 191,786 lines (+5,180 new lines across all expansions, prioritizing remaining gossip and ALL-CAPS lines).
+
+Restart the game after updating.
+
+## Українською
+
+- Привітання NPC у вікні госсипу тепер підхоплюють переклади з бази реплік (`WoWUkraineNS.broadcast`), якщо їх немає в таблиці госсипу.
+- Виправлено пропуск реплік у ВЕРХНЬОМУ РЕГІСТРІ (включно з `47663` та ще ~1 000+ рядків).
+- Суфікс необов'язкових цілей скорочено до `(необов.)`, щоб зменшити переноси в трекері.
+- База реплік і госсипів зросла до 191 786 рядків (+5 180 нових рядків із фокусом на госсипи та репліки КАПСОМ).
+
+Після оновлення перезапустіть гру.
+
 # 0.3.1
 
 - Objective lines ending in `(Optional)` now translate properly using the base objective translation + `(Необов'язково)`.

@@ -45,7 +45,7 @@ if WoWUkraineNS and WoWUkraineNS.questObjectives then
                     local ua = rawget(t, core);
                     if not ua and type(prevIdx) == "function" then ua = prevIdx(t, core);
                     elseif not ua and type(prevIdx) == "table" then ua = prevIdx[core]; end
-                    if ua then return ua .. " (Необов'язково)"; end
+                    if ua then return ua .. " (необов.)"; end
                 end
             end
             if type(prevIdx) == "function" then return prevIdx(t, key); end
@@ -110,6 +110,18 @@ end
 ns.alias = nil;
 Fill(uall.broadcast, speech);
 Fill(uall.gossip, ns.gossip or {});
+if uall.gossip and uall.broadcast then
+    local prevMt = getmetatable(uall.gossip);
+    local prevIdx = prevMt and prevMt.__index;
+    setmetatable(uall.gossip, {
+        __index = function(t, key)
+            local v = rawget(uall.broadcast, key);
+            if v ~= nil then return v; end
+            if type(prevIdx) == "function" then return prevIdx(t, key); end
+            if type(prevIdx) == "table" then return prevIdx[key]; end
+        end
+    });
+end
 local spoken = {};
 for english, text in pairs(speech) do
     spoken[(english:gsub("{NAME}", "{name}"))] = (text:gsub("{NAME}", "{name}"));
