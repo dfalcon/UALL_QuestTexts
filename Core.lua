@@ -26,6 +26,16 @@ if quests then
         end
     end
 end
+
+-- Lines of the on-screen tracker and of the quest log ("1/1 Corpse inspected"): UALL looks them up by the English text without the counter.
+if WoWUkraineNS and WoWUkraineNS.questObjectives then
+    for english, text in pairs(ns.objectives or {}) do
+        if not WoWUkraineNS.questObjectives[english] then
+            WoWUkraineNS.questObjectives[english] = text;
+        end
+    end
+end
+ns.objectives = nil;
 ns.data = nil;
 ns.linked = nil;
 
@@ -89,6 +99,17 @@ end
 Fill(uall.gossip, spoken);
 ns.speech = nil;
 ns.gossip = nil;
+
+-- Books, letters and plaques. UALL's own pages come first; it does not know $p(), so the gender is settled here.
+if uall.bookTexts then
+    local pages = {};
+    for english, text in pairs(ns.books or {}) do
+        pages[english] = uall.ApplyPlayerGender and uall.ApplyPlayerGender(text) or text;
+    end
+    Fill(uall.bookTexts, pages);
+end
+uall.bookTitles = ns.bookTitles;    -- DialogueUI_UALLFix shows them
+ns.books = nil;
 
 -- Adventure map quest window (Dragonscale scouting maps, the blue dragons' search and so on).
 -- The game fills it with its own code, so UALL's quest hooks never see it.
