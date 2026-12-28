@@ -29,11 +29,29 @@ end
 
 -- Lines of the on-screen tracker and of the quest log ("1/1 Corpse inspected"): UALL looks them up by the English text without the counter.
 if WoWUkraineNS and WoWUkraineNS.questObjectives then
+    local qo = WoWUkraineNS.questObjectives;
     for english, text in pairs(ns.objectives or {}) do
-        if not WoWUkraineNS.questObjectives[english] then
-            WoWUkraineNS.questObjectives[english] = text;
+        if not qo[english] then
+            qo[english] = text;
         end
     end
+    local prevMt = getmetatable(qo);
+    local prevIdx = prevMt and prevMt.__index;
+    setmetatable(qo, {
+        __index = function(t, key)
+            if type(key) == "string" then
+                local core = key:match("^(.-)%s*%(Optional%)$");
+                if core and core ~= "" then
+                    local ua = rawget(t, core);
+                    if not ua and type(prevIdx) == "function" then ua = prevIdx(t, core);
+                    elseif not ua and type(prevIdx) == "table" then ua = prevIdx[core]; end
+                    if ua then return ua .. " (Необов'язково)"; end
+                end
+            end
+            if type(prevIdx) == "function" then return prevIdx(t, key); end
+            if type(prevIdx) == "table" then return prevIdx[key]; end
+        end
+    });
 end
 ns.objectives = nil;
 ns.data = nil;
