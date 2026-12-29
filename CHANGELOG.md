@@ -1,3 +1,17 @@
+# 0.7.0
+
+- Translated over 6,200 new quest texts across `36,000–99,999` (Legion through Midnight) and `13,000–14,999` (Wrath of the Lich King).
+- Total quest texts reached 26,883 (31,021 fields across 17,814 quests).
+
+Restart the game after updating.
+
+## Українською
+
+- Перекладено понад 6 200 нових текстів квестів у діапазонах `36 000–99 999` (від Legion до Midnight) та `13 000–14 999` (Wrath of the Lich King).
+- Загалом у базі вже 26 883 перекладені тексти (31 021 поле у 17 814 квестах).
+
+Після оновлення перезапустіть гру.
+
 # 0.6.0
 
 - Translated over 11,700 new quest texts across IDs `24,000–35,999` (total 20,667 translated texts across 13,576 quests).
