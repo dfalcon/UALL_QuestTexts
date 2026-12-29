@@ -1,3 +1,17 @@
+# 0.8.0
+
+- Books, letters and plaques grew by +976 pages (total 2,409 pages and 251 titles, including the Zul'Gurub Embossed Tablet).
+- Translated +3,303 new quest texts across `9,000–10,999` (total 33,935 quest texts / 38,764 fields across 20,611 quests).
+
+Restart the game after updating.
+
+## Українською
+
+- Кількість перекладених сторінок книжок, листів і табличок зросла на +976 (загалом 2 409 сторінок і 251 заголовок, включно з Різьбленою скрижаллю).
+- Перекладено +3 303 нові тексти квестів у діапазоні `9 000–10 999` (загалом 33 935 текстів / 38 764 поля у 20 611 квестах).
+
+Після оновлення перезапустіть гру.
+
 # 0.7.0
 
 - Translated over 6,200 new quest texts across `36,000–99,999` (Legion through Midnight) and `13,000–14,999` (Wrath of the Lich King).
