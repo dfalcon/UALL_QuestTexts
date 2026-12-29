@@ -1,3 +1,17 @@
+# 0.5.0
+
+- Completed all remaining NPC speech lines in the local BroadcastText base (`0–13,999` and `14,000+`).
+- NPC speech & gossip grew to 198,995 lines (+7,209 new lines since `0.4.0`).
+
+Restart the game after updating.
+
+## Українською
+
+- Повністю завершено переклад усіх реплік NPC у поточній базі (`0–13 999` та решта).
+- База реплік і госсипів зросла до 198 995 рядків (+7 209 нових рядків з версії `0.4.0`).
+
+Після оновлення перезапустіть гру.
+
 # 0.4.0
 
 - Gossip greetings now fall back to translated NPC speech (`WoWUkraineNS.broadcast`) when missing from the gossip table.

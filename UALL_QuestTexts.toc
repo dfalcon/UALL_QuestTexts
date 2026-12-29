@@ -1,7 +1,7 @@
 ## Interface: 120107
 ## Title: UALL: Extra Quest Texts
 ## Notes: AI-translated Ukrainian quest texts and NPC speech that UALL does not have yet. UALL's own translation always comes first. ШІ-переклад текстів квестів і реплік NPC, яких ще немає в UALL. Якщо UALL додасть свій, показуватиметься він.
-## Version: 0.4.0
+## Version: 0.5.0
 ## Category: Quests
 ## X-License: All Rights Reserved
 ## X-Curse-Project-ID: 1908637
