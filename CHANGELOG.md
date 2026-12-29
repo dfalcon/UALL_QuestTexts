@@ -1,3 +1,17 @@
+# 0.6.0
+
+- Translated over 11,700 new quest texts across IDs `24,000–35,999` (total 20,667 translated texts across 13,576 quests).
+- Added missing Emerald Dream gossip options (`What does Amirdrassil mean?`, `Fyrakk is planning...`, `(Play Movie) I'm with you.`).
+
+Restart the game after updating.
+
+## Українською
+
+- Перекладено понад 11 700 нових текстів квестів у діапазоні `24 000–35 999` (загалом 20 667 текстів у 13 576 квестах).
+- Додано відсутні опції госсипу Смарагдового Сну (`What does Amirdrassil mean?`, `Fyrakk is planning...`, `(Play Movie) I'm with you.`).
+
+Після оновлення перезапустіть гру.
+
 # 0.5.0
 
 - Completed all remaining NPC speech lines in the local BroadcastText base (`0–13,999` and `14,000+`).
